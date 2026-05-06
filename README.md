@@ -1,2 +1,2 @@
 # Text Rpg
-This a game where you can choose you class and fight monsters  but there is no visual just text 
+This Game is a text RPG where you get to fight Monsters and get to choose your class 

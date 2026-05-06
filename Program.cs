@@ -1,0 +1,126 @@
+﻿//i makimg a Rpg Battle system with dice rolls and where they can select diffrnt types of classes.
+using System.Numerics;
+using static System.Net.Mime.MediaTypeNames;
+
+Random rng = new Random();
+PlayerStats Player = new PlayerStats(); 
+string? PlayerClass1 = "";
+int playerHealth = 100;
+int enemyHealth = 100;
+while (string.IsNullOrWhiteSpace(Player.Name))
+{
+    Console.WriteLine("Welcome to the RPG Battle System!");
+    Console.WriteLine("Please enter your name:");
+    string? nameInput = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(nameInput))
+    {
+        Console.WriteLine("That is not a valid name, please enter a valid name");
+    }
+    else
+    {
+        Player.Name = nameInput;
+    }
+}
+
+while(true)
+{
+    Console.WriteLine($@"
+Hello, {Player.Name}! Let's get started with your adventure.
+
+The Rules are:
+- Health is how much damage you can take before you die
+- Strength is how much damage you can do
+- Agility is how likely you are to dodge an attack
+- Intelligence is how powerful your spells are
+- Crits happen when you roll a 12 on a 1d12 and deal double damage
+
+Each turn you can:
+- Attack
+- Defend
+- Use a special ability
+
+The enemy will do the same.
+
+Choose your class:
+- Rogue
+- Warrior
+- Mage
+- Barbarian
+
+Each class has different stats and a special ability.
+Choose wisely!");
+ PlayerClass1 = Console.ReadLine();
+
+    switch (PlayerClass1?.ToLower())
+
+    {
+        case "rouge":
+            Console.WriteLine("You have chosen the Rouge class! You have high agility and can dodge attacks easily.");
+            Player.Health = playerHealth;
+            Player.Strength = 20;
+            Player.Agility = 80;
+            Player.Intelligence = 40;
+            Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
+            Console.WriteLine("As a Rouge, you have a special ability that you need 1 less number to crit to 12 - 11");
+
+            break;
+        case "warrior":
+            Console.WriteLine("You have chosen the Warrior class! You have high strength and are balanced in other attributes.");
+            Player.Health = playerHealth;
+            Player.Strength = 60;
+            Player.Agility = 40;
+            Player.Intelligence = 40;
+            Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
+            Console.WriteLine("As a Warrior, you have a special ability that makes it so you take less damage from enemy attacks.");
+            break;
+        case "mage":
+            Console.WriteLine("You have chosen the Mage class! You have high intelligence and can cast powerful spells.");
+            playerHealth -= 20; // Mages have less health
+            Player.Health = playerHealth;
+            Player.Strength = 20;
+            Player.Agility = 40;
+            Player.Intelligence = 80;
+            Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
+            Console.WriteLine("As a Mage, you have a special ability that allows you to cast powerful spells.");
+            break;
+        case "barbarian":
+            Console.WriteLine("You have chosen the Barbarian class! You have high strength and can do alot of damage.");
+            playerHealth += 20; // Barbarians have extra health
+            Player.Health = playerHealth;
+            Player.Strength = 80;
+            Player.Agility = 40;
+            Player.Intelligence = 10;
+            Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
+            Console.WriteLine("As a Barbarian, you have a special ability that allows you to roll the dice again.");
+            break; 
+        default:
+            Console.WriteLine("Invalid class selection. Please choose a valid class.");
+            continue;                   
+    }
+    if (PlayerClass1 == "rouge" || PlayerClass1 == "warrior" || PlayerClass1 == "mage" || PlayerClass1 == "barbarian")
+    {
+        break;
+    }
+}
+
+
+PlayerClass1 = PlayerClass1.ToLower();
+while (playerHealth > 0 && enemyHealth > 0)
+{
+
+
+}
+if (PlayerClass1 == "mage")
+{
+
+}
+
+
+class PlayerStats
+{
+    public string? Name { get; set;}
+    public int Health { get; set; }
+    public int Strength { get; set; }
+    public int Agility { get; set; }
+    public int Intelligence { get; set; }
+}
