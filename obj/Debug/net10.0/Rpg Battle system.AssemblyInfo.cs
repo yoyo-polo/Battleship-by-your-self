@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4041d109807855b39ca257a167bec685bef8b3df")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18db46f64dd07b6a13e965d46fabdf716e0e72e6")]
 [assembly: System.Reflection.AssemblyProductAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

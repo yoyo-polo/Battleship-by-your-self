@@ -97,7 +97,7 @@ Choose wisely!");
             Console.WriteLine("Invalid class selection. Please choose a valid class.");
             continue;                   
     }
-    if (PlayerClass1 == "rouge" || PlayerClass1 == "warrior" || PlayerClass1 == "mage" || PlayerClass1 == "barbarian")
+    if (PlayerClass1.ToLower() == "rouge" || PlayerClass1.ToLower() == "warrior" || PlayerClass1.ToLower() == "mage" || PlayerClass1.ToLower() == "barbarian")
     {
         break;
     }
