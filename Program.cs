@@ -5,8 +5,10 @@ using static System.Net.Mime.MediaTypeNames;
 Random rng = new Random();
 PlayerStats Player = new PlayerStats(); 
 string? PlayerClass1 = "";
-int playerHealth = 100;
-int enemyHealth = 100;
+int playerHealth = 30;
+int enemyHealth;
+string passive;
+string special;
 while (string.IsNullOrWhiteSpace(Player.Name))
 {
     Console.WriteLine("Welcome to the RPG Battle System!");
@@ -24,6 +26,7 @@ while (string.IsNullOrWhiteSpace(Player.Name))
 
 while(true)
 {
+    Console.Clear();
     Console.WriteLine($@"
 Hello, {Player.Name}! Let's get started with your adventure.
 
@@ -54,14 +57,17 @@ Choose wisely!");
     switch (PlayerClass1?.ToLower())
 
     {
-        case "rouge":
+        case "rogue":
             Console.WriteLine("You have chosen the Rouge class! You have high agility and can dodge attacks easily.");
             Player.Health = playerHealth;
             Player.Strength = 20;
             Player.Agility = 80;
             Player.Intelligence = 40;
+            passive = "escape";
+            special = "crit";
             Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
-            Console.WriteLine("As a Rouge, you have a special ability that you need 1 less number to crit to 12 - 11");
+            Console.WriteLine("As a Rouge, your special is that you you can escape from battle 2 times");
+            Console.WriteLine("As a Rouge, your passive is that you need 1 less number to crit to 12 - 11");
 
             break;
         case "warrior":
@@ -70,28 +76,38 @@ Choose wisely!");
             Player.Strength = 60;
             Player.Agility = 40;
             Player.Intelligence = 40;
+            passive = "3 less";
+            special = "add d6";
             Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
-            Console.WriteLine("As a Warrior, you have a special ability that makes it so you take less damage from enemy attacks.");
+            Console.WriteLine("As a Warrior, your special is you can add a d6 of damge 3 times");
+            Console.WriteLine("As a Warrior, your passive makes it so you take 3 less damage from enemy attacks.");
             break;
         case "mage":
             Console.WriteLine("You have chosen the Mage class! You have high intelligence and can cast powerful spells.");
-            playerHealth -= 20; // Mages have less health
+            playerHealth -= 5; // Mages have less health
             Player.Health = playerHealth;
             Player.Strength = 20;
             Player.Agility = 40;
             Player.Intelligence = 80;
+            passive = "int hitpoints";
+            special = "fireball";
             Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
-            Console.WriteLine("As a Mage, you have a special ability that allows you to cast powerful spells.");
+            Console.WriteLine("As a Mage, your special allows you to cast the spell fireball.");
+            Console.WriteLine("As a Mage, your passive is Intelligence can be used as hitpoints ");
             break;
         case "barbarian":
             Console.WriteLine("You have chosen the Barbarian class! You have high strength and can do alot of damage.");
-            playerHealth += 20; // Barbarians have extra health
+            playerHealth += 5; // Barbarians have extra health
             Player.Health = playerHealth;
             Player.Strength = 80;
             Player.Agility = 40;
             Player.Intelligence = 10;
+            passive = "revied";
+            special = "again";
             Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
-            Console.WriteLine("As a Barbarian, you have a special ability that allows you to roll the dice again.");
+            Console.WriteLine("As a Barbarian, your special is that allows you to roll the dice again. 2 times");
+            Console.WriteLine("As a Barbarian, your passive is that allows you to get revied with 50 health back when you die");
+
             break; 
         default:
             Console.WriteLine("Invalid class selection. Please choose a valid class.");
@@ -102,18 +118,51 @@ Choose wisely!");
         break;
     }
 }
-
-
-PlayerClass1 = PlayerClass1.ToLower();
-while (playerHealth > 0 && enemyHealth > 0)
+int count = 0;
+Console.WriteLine("to use your special abailty you have to press E");
+while (playerHealth > 0 )
 {
+    Console.ReadLine();
+    Console.Clear();
+    Console.WriteLine("let the battles start");
+    enemyHealth = rng.Next(1, 8);
+    Console.WriteLine($"looks like the enemy health is {enemyHealth}");
+    Console.WriteLine("lets roll for damage ");
+    Console.ReadLine() ;
+    int damage = rng.Next(1, 12);
+    Console.WriteLine($"looks like you rolled a {damage}");
+    Console.ReadLine() ;
+    if (damage > enemyHealth)
+    {
+        Console.WriteLine($"well done you killed the bad guy ");
+
+
+    }
+    else
+    {
+        int damgedone = damage - enemyHealth;
+        damgedone = enemyHealth;
+        Console.WriteLine($"looks like the bad guy has {enemyHealth} health left");
+        Console.WriteLine("the bad guy is going to roll a d12 for damage");
+        Console.ReadLine();
+        damage = rng.Next(1, 12);
+        damgedone = damage - playerHealth;
+        Console.WriteLine($"looks like the bad guy did {damage} to you and you have {playerHealth} remaing");
+        
+    }
+
+    count++;
+    if (count > 3)
+    {
+        break;
+    
+    
+    }
+
 
 
 }
-if (PlayerClass1 == "mage")
-{
-
-}
+Console.WriteLine("looks like you lost try again if you want ");
 
 
 class PlayerStats
@@ -123,4 +172,5 @@ class PlayerStats
     public int Strength { get; set; }
     public int Agility { get; set; }
     public int Intelligence { get; set; }
+   
 }
