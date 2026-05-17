@@ -64,8 +64,8 @@ Choose wisely!");
             Player.Intelligence = 40;
 
             DisplayStats();
-            Console.WriteLine("As a Rouge, your special is that you you can escape from battle 2 times");
-            Console.WriteLine("As a Rouge, your passive is that you need 1 less number to crit to 12 - 11");
+           UseSpecialAbility();
+           UsePassiveAbility();
 
             break;
         case "warrior":
@@ -76,8 +76,8 @@ Choose wisely!");
             Player.Intelligence = 40;
            
                         DisplayStats();
-            Console.WriteLine("As a Warrior, your special is you can add a d6 of damge 3 times");
-            Console.WriteLine("As a Warrior, your passive makes it so you take 3 less damage from enemy attacks.");
+            UseSpecialAbility();
+            UsePassiveAbility();
             break;
         case "mage":
             Console.WriteLine("You have chosen the Mage class! You have high intelligence and can cast powerful spells.");
@@ -88,8 +88,8 @@ Choose wisely!");
             Player.Intelligence = 80;
             
             DisplayStats();
-            Console.WriteLine("As a Mage, your special allows you to cast the spell fireball.");
-            Console.WriteLine("As a Mage, your passive is that you never roll a 1!");
+            UseSpecialAbility();
+            UsePassiveAbility();
             break;
         case "barbarian":
             Console.WriteLine("You have chosen the Barbarian class! You have high strength and can do alot of damage.");
@@ -100,8 +100,8 @@ Choose wisely!");
             Player.Intelligence = 10;
 
             DisplayStats();
-            Console.WriteLine("As a Barbarian, your special is that allows you to roll the dice again. 2 times");
-            Console.WriteLine("As a Barbarian, your passive is that allows you to get revied with 50 health back when you die");
+           UseSpecialAbility();
+           UsePassiveAbility();
 
             break; 
         default:
