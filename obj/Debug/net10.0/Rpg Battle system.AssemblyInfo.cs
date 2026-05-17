@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+161c71c580a41489d8a0311c82a06c8b81048447")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0cc5216ee6db4b238cf5377ffca8c43bab7e6bae")]
 [assembly: System.Reflection.AssemblyProductAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Rpg Battle system")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
