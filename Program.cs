@@ -8,6 +8,8 @@ string? PlayerClass1 = "";
 int playerHealth = 30;
 int enemyHealth;
 int damage;
+int baddamage;
+
 while (string.IsNullOrWhiteSpace(Player.Name))
 {
     Console.WriteLine("Welcome to the RPG Battle System!");
@@ -63,7 +65,7 @@ Choose wisely!");
             Player.Agility = 80;
             Player.Intelligence = 40;
 
-            DisplayStats();
+           DisplayStats();
            UseSpecialAbility();
            UsePassiveAbility();
 
@@ -75,7 +77,7 @@ Choose wisely!");
             Player.Agility = 40;
             Player.Intelligence = 40;
            
-                        DisplayStats();
+            DisplayStats();
             UseSpecialAbility();
             UsePassiveAbility();
             break;
@@ -115,38 +117,43 @@ Choose wisely!");
 }
 int count = 0;
 Console.WriteLine("to use your special abailty you have to press E");
+Console.WriteLine("to defend you have to press D");
+Console.WriteLine("to see your stats you have to press S");
+Console.WriteLine("To Attack you have to press A");
+
+
 while (playerHealth > 0 )
 {
+    damage = 0;
     Console.ReadLine();
     Console.Clear();
     Console.WriteLine("let the battles start");
     enemyHealth = rng.Next(1, 8);
     Console.WriteLine($"looks like the enemy health is {enemyHealth}");
-    Console.ReadLine() ;
-    Attack();
-    Console.ReadLine() ;
-    if (damage > enemyHealth)
+    ConsoleKeyInfo key = Console.ReadKey();
+   battlesytem(key);
+
+    if ( damage >= enemyHealth)
     {
         Console.WriteLine($"well done you killed the bad guy ");
+        count++;
     }
     else
     {
-        int damgedone =- damage - enemyHealth;
-        enemyHealth =- damgedone - enemyHealth;
+        enemyHealth -= damage;
         Console.WriteLine($"looks like the bad guy has {enemyHealth} health left");
         Console.WriteLine("the bad guy is going to roll a d12 for damage");
         Console.ReadLine();
-        Attack();
-        damgedone =- damage - playerHealth;
-        playerHealth = damgedone - playerHealth;
+        BaddieAttack();
         if(PlayerClass1.ToLower() == "warrior")
         {
-            damgedone += 3;
+            baddamage -= 3;
         }
-        Console.WriteLine($"looks like the bad guy did {damage} to you and you have {playerHealth} remaing");
+        playerHealth -= baddamage;
+        Console.WriteLine($"looks like the bad guy did {baddamage} to you and you have {playerHealth} remaing");
         
     }
-    count++;
+    
     if (count > 3)
     {
         break;
@@ -163,16 +170,16 @@ void UseSpecialAbility()
     switch (PlayerClass1?.ToLower())
     {
         case "rogue":
-            Console.WriteLine("You used your special ability to escape from battle!");
+            Console.WriteLine("your special ability to escape from battle! 2 times");
             break;
         case "warrior":
-            Console.WriteLine("You used your special ability to add a d6 of damage!");
+            Console.WriteLine("your special ability to add a d6 of damage 4 times!");
             break;
         case "mage":
-            Console.WriteLine("You used your special ability to cast fireball!");
+            Console.WriteLine("your special ability to cast fireball that does 15 damage!");
             break;
         case "barbarian":
-            Console.WriteLine("You used your special ability to roll the dice again!");
+            Console.WriteLine("your special ability to roll the dice again! 2 times per battle");
             break;
     }
 }
@@ -205,6 +212,13 @@ void Attack()
     damage = Crit(damage);
     Console.WriteLine($"You rolled a {damage} for damage!");
 }
+void BaddieAttack()
+{
+    Console.WriteLine("The enemy attacks you!");
+    baddamage = rng.Next(1, 12);
+    baddamage = Crit(baddamage);
+    Console.WriteLine($"The enemy rolled a {baddamage} for damage!");
+}
 int Crit(int damage)
 {
     int crit2 = 12;
@@ -215,11 +229,53 @@ int Crit(int damage)
     
     if (damage == crit2)
     {
-      Console.WriteLine("Critical hit! You deal double damage!");
+      Console.WriteLine("Critical hit! deal double damage!");
       return damage * 2;
     }
    return damage;
     
+}
+int Defend(int baddieDamage)
+{
+    Console.WriteLine("You defend against the next attack, reducing damage taken by half!");
+    return baddieDamage / 2;
+}
+ void battlesytem (ConsoleKeyInfo key)
+
+{
+    while (key.Key != ConsoleKey.E && key.Key != ConsoleKey.D && key.Key != ConsoleKey.A)
+    {
+        if (key.Key == ConsoleKey.S)
+        {
+            DisplayStats();
+            key = Console.ReadKey();
+            continue;
+        }
+
+        Console.WriteLine("Invalid input, please press E to use your special ability, D to defend, or S to see your stats.Or A to attack");
+        key = Console.ReadKey();
+
+        switch (key.Key)
+        {
+            case ConsoleKey.E:
+                UseSpecialAbility();
+                break;
+
+            case ConsoleKey.D:
+                Defend(damage);
+                break;
+
+            case ConsoleKey.S:
+                DisplayStats();
+                break;
+
+            case ConsoleKey.A:
+                Attack();
+                break;
+        }
+        
+    }
+
 }
 class PlayerStats
 {
