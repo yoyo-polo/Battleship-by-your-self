@@ -9,6 +9,7 @@ int playerHealth = 30;
 int enemyHealth;
 int damage;
 int baddamage;
+int useses = 2;
 
 while (string.IsNullOrWhiteSpace(Player.Name))
 {
@@ -64,9 +65,9 @@ Choose wisely!");
             Player.Strength = 20;
             Player.Agility = 80;
             Player.Intelligence = 40;
+            Console.WriteLine($"your special ability to escape from battle!  {useses} times");
 
-           DisplayStats();
-           UseSpecialAbility();
+            DisplayStats();
            UsePassiveAbility();
 
             break;
@@ -76,9 +77,9 @@ Choose wisely!");
             Player.Strength = 60;
             Player.Agility = 40;
             Player.Intelligence = 40;
-           
+            Console.WriteLine("your special ability to add a d6 of damage 4 times!");
+
             DisplayStats();
-            UseSpecialAbility();
             UsePassiveAbility();
             break;
         case "mage":
@@ -88,9 +89,8 @@ Choose wisely!");
             Player.Strength = 20;
             Player.Agility = 40;
             Player.Intelligence = 80;
-            
+            Console.WriteLine($"your special ability to cast fireball that does 15 damage! {useses} times");
             DisplayStats();
-            UseSpecialAbility();
             UsePassiveAbility();
             break;
         case "barbarian":
@@ -100,15 +100,17 @@ Choose wisely!");
             Player.Strength = 80;
             Player.Agility = 40;
             Player.Intelligence = 10;
-
+            useses = 4;
+            Console.WriteLine($"your special ability to roll the dice again! {useses} times per battle");
             DisplayStats();
-           UseSpecialAbility();
            UsePassiveAbility();
 
             break; 
         default:
             Console.WriteLine("Invalid class selection. Please choose a valid class.");
-            continue;                   
+            break;
+
+           
     }
     if (PlayerClass1.ToLower() == "rogue" || PlayerClass1.ToLower() == "warrior" || PlayerClass1.ToLower() == "mage" || PlayerClass1.ToLower() == "barbarian")
     {
@@ -165,22 +167,37 @@ void DisplayStats()
 {
     Console.WriteLine($"Your stats - Health: {Player.Health}, Strength: {Player.Strength}, Agility: {Player.Agility}, Intelligence: {Player.Intelligence}");
 }
+
 void UseSpecialAbility()
 {
-    switch (PlayerClass1?.ToLower())
+    if (useses > 0 )
     {
-        case "rogue":
-            Console.WriteLine("your special ability to escape from battle! 2 times");
-            break;
-        case "warrior":
-            Console.WriteLine("your special ability to add a d6 of damage 4 times!");
-            break;
-        case "mage":
-            Console.WriteLine("your special ability to cast fireball that does 15 damage!");
-            break;
-        case "barbarian":
-            Console.WriteLine("your special ability to roll the dice again! 2 times per battle");
-            break;
+        switch (PlayerClass1?.ToLower())
+        {
+
+            case "rogue":
+                count++;
+                break;
+            case "warrior":
+                int Wdamage = rng.Next(1, 6);
+                damage += Wdamage;
+
+                break;
+            case "mage":
+                int Fdamage = 15;
+                damage = Fdamage;
+                break;
+            case "barbarian":
+                Console.WriteLine($"your special ability to roll the dice again! {useses} times per battle");
+                int newdamage = rng.Next(1, 12);
+                if (newdamage > damage)
+                {
+                    damage = newdamage;
+                }
+
+                break;
+        }
+        useses--;
     }
 }
 void UsePassiveAbility()
@@ -277,6 +294,7 @@ int Defend(int baddieDamage)
     }
 
 }
+
 class PlayerStats
 {
     public string? Name { get; set;}
