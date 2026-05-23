@@ -133,9 +133,15 @@ while (playerHealth > 0 )
     enemyHealth = rng.Next(1, 8);
     Console.WriteLine($"looks like the enemy health is {enemyHealth}");
     ConsoleKeyInfo key = Console.ReadKey();
-   battlesytem(key);
+    battlesytem(key);
+        if (key.Key == ConsoleKey.E)
+        {
 
-    if ( damage >= enemyHealth)
+            UseSpecialAbility();
+        Console.ReadLine();
+    }
+
+        if ( damage >= enemyHealth)
     {
         Console.WriteLine($"well done you killed the bad guy ");
         count++;
@@ -181,7 +187,6 @@ void UseSpecialAbility()
             case "warrior":
                 int Wdamage = rng.Next(1, 6);
                 damage += Wdamage;
-
                 break;
             case "mage":
                 int Fdamage = 15;
@@ -198,6 +203,10 @@ void UseSpecialAbility()
                 break;
         }
         useses--;
+    }
+    else 
+    {        
+        Console.WriteLine("you have used all of your special ability uses for this battle");
     }
 }
 void UsePassiveAbility()
@@ -218,23 +227,31 @@ void UsePassiveAbility()
             break;
     }
 }
-void Attack()
+int Attack(int damage1)
 {
     Console.WriteLine("You attack the enemy!");
-    damage = rng.Next(1, 12);
-    if (PlayerClass1.ToLower() == "mage" && damage == 1)
+    damage1 = rng.Next(1, 12);
+    if (PlayerClass1.ToLower() == "mage" && damage1 == 1)
     {
-        damage = 2; // Mages never roll a 1
+        damage1 = 2; // Mages never roll a 1
     }
-    damage = Crit(damage);
-    Console.WriteLine($"You rolled a {damage} for damage!");
+    damage1 = Crit(damage1);
+    Console.WriteLine($"You rolled a {damage1} for damage!");
+    damage += damage1;
+    return damage1;
 }
 void BaddieAttack()
 {
     Console.WriteLine("The enemy attacks you!");
     baddamage = rng.Next(1, 12);
+    if(Defend() == true)
+    {
+        baddamage /= 2;
+       
+    }
     baddamage = Crit(baddamage);
     Console.WriteLine($"The enemy rolled a {baddamage} for damage!");
+
 }
 int Crit(int damage)
 {
@@ -252,10 +269,11 @@ int Crit(int damage)
    return damage;
     
 }
-int Defend(int baddieDamage)
+bool Defend()
 {
     Console.WriteLine("You defend against the next attack, reducing damage taken by half!");
-    return baddieDamage / 2;
+    bool defend1 = true;
+    return defend1;
 }
  void battlesytem (ConsoleKeyInfo key)
 
@@ -276,10 +294,12 @@ int Defend(int baddieDamage)
         {
             case ConsoleKey.E:
                 UseSpecialAbility();
+                Console.ReadLine();
                 break;
 
             case ConsoleKey.D:
-                Defend(damage);
+                Defend();
+                Console.ReadLine();
                 break;
 
             case ConsoleKey.S:
@@ -287,7 +307,8 @@ int Defend(int baddieDamage)
                 break;
 
             case ConsoleKey.A:
-                Attack();
+                Attack(damage);
+                Console.ReadLine();
                 break;
         }
         
