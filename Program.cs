@@ -10,6 +10,7 @@ int enemyHealth;
 int damage;
 int baddamage;
 int useses = 2;
+bool defend = false;
 
 while (string.IsNullOrWhiteSpace(Player.Name))
 {
@@ -56,7 +57,7 @@ Each class has different stats and a special ability.
 Choose wisely!");
  PlayerClass1 = Console.ReadLine();
 
-    switch (PlayerClass1?.ToLower())
+    switch (PlayerClass1.ToLower())
 
     {
         case "rogue":
@@ -126,6 +127,10 @@ Console.WriteLine("To Attack you have to press A");
 
 while (playerHealth > 0 )
 {
+    if (count == 3)
+    {
+        Console.WriteLine("looks the ememeys are going to get harder");
+    }
     damage = 0;
     Console.ReadLine();
     Console.Clear();
@@ -159,14 +164,11 @@ while (playerHealth > 0 )
         }
         playerHealth -= baddamage;
         Console.WriteLine($"looks like the bad guy did {baddamage} to you and you have {playerHealth} remaing");
-        
+        count++;
     }
     
-    if (count > 3)
-    {
-        break;
-    }
 }
+
 Console.WriteLine("looks like you lost try again if you want ");
 
 void DisplayStats()
@@ -244,9 +246,10 @@ void BaddieAttack()
 {
     Console.WriteLine("The enemy attacks you!");
     baddamage = rng.Next(1, 12);
-    if(Defend() == true)
+    if(defend == true)
     {
         baddamage /= 2;
+        defend = false;
        
     }
     baddamage = Crit(baddamage);
@@ -269,16 +272,11 @@ int Crit(int damage)
    return damage;
     
 }
-bool Defend()
-{
-    Console.WriteLine("You defend against the next attack, reducing damage taken by half!");
-    bool defend1 = true;
-    return defend1;
-}
+
  void battlesytem (ConsoleKeyInfo key)
 
 {
-    while (key.Key != ConsoleKey.E && key.Key != ConsoleKey.D && key.Key != ConsoleKey.A)
+    do
     {
         if (key.Key == ConsoleKey.S)
         {
@@ -287,7 +285,7 @@ bool Defend()
             continue;
         }
 
-        Console.WriteLine("Invalid input, please press E to use your special ability, D to defend, or S to see your stats.Or A to attack");
+        Console.WriteLine("please press E to use your special ability, D to defend, or S to see your stats.Or A to attack");
         key = Console.ReadKey();
 
         switch (key.Key)
@@ -298,7 +296,8 @@ bool Defend()
                 break;
 
             case ConsoleKey.D:
-                Defend();
+                defend= true;
+                Console.WriteLine("You defend against the next attack, reducing damage taken by half!");
                 Console.ReadLine();
                 break;
 
@@ -311,10 +310,11 @@ bool Defend()
                 Console.ReadLine();
                 break;
         }
-        
     }
+    while (key.Key != ConsoleKey.E && key.Key != ConsoleKey.D && key.Key != ConsoleKey.A);
 
 }
+ 
 
 class PlayerStats
 {
